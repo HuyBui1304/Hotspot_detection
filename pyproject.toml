@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hotspot-mapper"
+version = "0.1.0"
+description = "Hotspot detection on distribution-guided Mapper graphs"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  {name = "Tam T. T. Nguyen"},
+  {name = "Minh-Huy Bui"},
+  {name = "My-Phuong Ngo"},
+  {name = "Quang-Thinh Bui"},
+]
+dependencies = [
+  "matplotlib>=3.7",
+  "networkx>=3.1",
+  "numpy>=1.24",
+  "scikit-learn>=1.3",
+  "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.5"]
+notebooks = ["jupyterlab>=4", "pandas>=2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hotspot_mapper"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
